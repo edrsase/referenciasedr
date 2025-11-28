@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDR - Referencias de Ventas</title>
+    <!-- Carga de Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000;
+        }
+        .hero-background {
+            background-color: #0c0d13;
+            background-image: radial-gradient(at center, rgba(30, 30, 30, 0.1), #0c0d13);
+        }
+        .reference-card {
+            position: relative;
+            aspect-ratio: 9 / 16;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #111;
+            border-radius: 0.75rem;
+            border: 2px solid #333; 
+        }
+        .reference-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(52, 211, 235, 0.4); 
+            border-color: #06b6d4;
+        }
+        .reference-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #1d2127; 
+            color: white;
+            padding: 0.4rem 0.5rem;
+            text-align: center;
+            font-size: 0.8rem; 
+            font-weight: 700;
+            transform: translateY(0); 
+            transition: background-color 0.3s ease;
+        }
+        .reference-card:hover .reference-label {
+             background-color: #38bdf8;
+        }
+        
+        #main-container {
+             box-shadow: 0 0 20px rgba(52, 211, 235, 0.1);
+        }
+
+        /* ESTILOS DEL MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.95);
+            animation: fadeIn 0.3s;
+        }
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 90%;
+            max-width: 600px; 
+            max-height: 90vh;
+            object-fit: contain;
+        }
+        .close-btn {
+            position: fixed;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            text-shadow: 0 0 5px #000;
+        }
+        .close-btn:hover,
+        .close-btn:focus {
+            color: #ccc;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0}
+            to {opacity: 1}
+        }
+        
+        /* ESTILO PARA EL BOTÓN CTA FINAL */
+        .cta-whatsapp-link {
+            padding: 1rem 3rem; /* Aumentado padding para más notoriedad */
+            background-color: #10b981; /* Verde esmeralda */
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 9999px;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.7);
+            transition: background-color 0.3s, transform 0.3s;
+            font-size: 1.5rem; /* Aumentado el tamaño de fuente */
+        }
+        .cta-whatsapp-link:hover {
+            background-color: #059669; /* Verde más oscuro */
+            transform: translateY(-2px);
+        }
+        
+        /* AJUSTES ESPECÍFICOS PARA MÓVIL: FUERZA 3 COLUMNAS */
+        .grid-gallery {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.5rem;
+        }
+        
+        @media (max-width: 640px) {
+            .grid-gallery {
+                gap: 0.3rem; 
+            }
+            .reference-card p {
+                 font-size: 0.6rem;
+            }
+             .reference-label {
+                font-size: 0.65rem;
+                padding: 0.2rem 0.3rem;
+            }
+            .cta-whatsapp-link {
+                font-size: 1.25rem; /* Ajuste para móvil */
+                padding: 0.8rem 2rem;
+            }
+        }
+        .reference-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white">
+
+    <!-- BARRA DE NAVEGACIÓN (SIMPLIFICADA) --><nav class="w-full bg-[#0c0d13] shadow-lg border-b border-gray-900">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            
+            <div class="flex items-center space-x-3">
+                <span class="text-2xl md:text-3xl font-extrabold text-white tracking-wide">EDR</span>
+            </div>
+            
+            <!-- ELIMINADO: Ir a Servicios y Ícono de WhatsApp. Solo queda la marca. -->
+        </div>
+    </nav>
+
+    <!-- SECCIÓN DE PRESENTACIÓN / HERO --><header class="hero-background w-full py-16 md:py-24 border-b border-gray-800">
+        <div class="max-w-4xl mx-auto text-center px-4">
+            
+            <h1 class="font-extrabold leading-tight mb-4 text-4xl md:text-6xl">
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-fuchsia-400 to-cyan-500">EDR REFERENCIAS:</span> De ventas 
+            </h1>
+            
+            <p class="lg:text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed font-light">
+                Más de 2 AÑOS brindando servicios de streaming y otro mas comprobados. Desliza para abajo para ver las referencias.
+            </p>
+
+        </div>
+    </header>
+
+    <!-- GALERÍA DE REFERENCIAS --><main id="main-container" class="w-full max-w-7xl mx-auto py-12 px-4 rounded-xl">
+        
+        <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-10 text-gray-100 border-b-2 border-cyan-500/50 pb-4 inline-block mx-auto">
+            Haz clic en cualquier imagen para verla en pantalla completa.
+        </h2>
+        
+        <!-- Grid de 4 columnas en PC, 3 en móvil (grid-cols-3) --><div class="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-4 gap-4 grid-gallery">
+            
+            <!-- Bloques dinámicos: Actualizados con URLs reales --><!-- 1-4 --><div class="reference-card" data-src="https://i.imgur.com/1YQ7cB7.jpeg">
+                <img src="https://i.imgur.com/1YQ7cB7.jpeg" alt="Venta 1" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+1+Error';" />
+                <span class="reference-label">VENTA 1</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/0OvTsZb.jpeg">
+                <img src="https://i.imgur.com/0OvTsZb.jpeg" alt="Venta 2" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+2+Error';" />
+                <span class="reference-label">VENTA 2</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/hUXghXG.jpeg">
+                <img src="https://i.imgur.com/hUXghXG.jpeg" alt="Venta 3" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+3+Error';" />
+                <span class="reference-label">VENTA 3</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/CNhiAaI.jpeg">
+                <img src="https://i.imgur.com/CNhiAaI.jpeg" alt="Venta 4" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+4+Error';" />
+                <span class="reference-label">VENTA 4</span>
+            </div>
+            <!-- 5-8 --><div class="reference-card" data-src="https://i.imgur.com/8UnMRgQ.jpeg">
+                <img src="https://i.imgur.com/8UnMRgQ.jpeg" alt="Venta 5" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+5+Error';" />
+                <span class="reference-label">VENTA 5</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/kTd3rkT.jpeg">
+                <img src="https://i.imgur.com/kTd3rkT.jpeg" alt="Venta 6" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+6+Error';" />
+                <span class="reference-label">VENTA 6</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/Y7573is.jpeg">
+                <img src="https://i.imgur.com/Y7573is.jpeg" alt="Venta 7" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+7+Error';" />
+                <span class="reference-label">VENTA 7</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/reLdpnq.jpeg">
+                <img src="https://i.imgur.com/reLdpnq.jpeg" alt="Venta 8" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+8+Error';" />
+                <span class="reference-label">VENTA 8</span>
+            </div>
+            <!-- 9-12 --><div class="reference-card" data-src="https://i.imgur.com/oPSaB0s.jpeg">
+                <img src="https://i.imgur.com/oPSaB0s.jpeg" alt="Venta 9" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+9+Error';" />
+                <span class="reference-label">VENTA 9</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/IZCGH97.jpeg">
+                <img src="https://i.imgur.com/IZCGH97.jpeg" alt="Venta 10" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+10+Error';" />
+                <span class="reference-label">VENTA 10</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/TVm5zSU.jpeg">
+                <img src="https://i.imgur.com/TVm5zSU.jpeg" alt="Venta 11" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+11+Error';" />
+                <span class="reference-label">VENTA 11</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/6Fg7g0H.jpeg">
+                <img src="https://i.imgur.com/6Fg7g0H.jpeg" alt="Venta 12" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+12+Error';" />
+                <span class="reference-label">VENTA 12</span>
+            </div>
+            <!-- 13-16 --><div class="reference-card" data-src="https://i.imgur.com/nlofjD2.jpeg">
+                <img src="https://i.imgur.com/nlofjD2.jpeg" alt="Venta 13" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+13+Error';" />
+                <span class="reference-label">VENTA 13</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/UhG0Vyl.jpeg">
+                <img src="https://i.imgur.com/UhG0Vyl.jpeg" alt="Venta 14" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+14+Error';" />
+                <span class="reference-label">VENTA 14</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/TLX4sTn.jpeg">
+                <img src="https://i.imgur.com/TLX4sTn.jpeg" alt="Venta 15" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+15+Error';" />
+                <span class="reference-label">VENTA 15</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/7bqrY3Y.jpeg">
+                <img src="https://i.imgur.com/7bqrY3Y.jpeg" alt="Venta 16" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+16+Error';" />
+                <span class="reference-label">VENTA 16</span>
+            </div>
+            <!-- 17-20 --><div class="reference-card" data-src="https://i.imgur.com/sbS6GVR.jpeg">
+                <img src="https://i.imgur.com/sbS6GVR.jpeg" alt="Venta 17" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+17+Error';" />
+                <span class="reference-label">VENTA 17</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/VOzT1Bz.jpeg">
+                <img src="https://i.imgur.com/VOzT1Bz.jpeg" alt="Venta 18" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+18+Error';" />
+                <span class="reference-label">VENTA 18</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/ARcDVzG.jpeg">
+                <img src="https://i.imgur.com/ARcDVzG.jpeg" alt="Venta 19" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+19+Error';" />
+                <span class="reference-label">VENTA 19</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/t1nrwb9.jpeg">
+                <img src="https://i.imgur.com/t1nrwb9.jpeg" alt="Venta 20" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+20+Error';" />
+                <span class="reference-label">VENTA 20</span>
+            </div>
+            <!-- 21-24 --><div class="reference-card" data-src="https://i.imgur.com/TcD7tjc.jpeg">
+                <img src="https://i.imgur.com/TcD7tjc.jpeg" alt="Venta 21" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+21+Error';" />
+                <span class="reference-label">VENTA 21</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/zWRApVa.jpeg">
+                <img src="https://i.imgur.com/zWRApVa.jpeg" alt="Venta 22" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+22+Error';" />
+                <span class="reference-label">VENTA 22</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/gMXCQF8.jpeg">
+                <img src="https://i.imgur.com/gMXCQF8.jpeg" alt="Venta 23" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+23+Error';" />
+                <span class="reference-label">VENTA 23</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/xwZTSnl.jpeg">
+                <img src="https://i.imgur.com/xwZTSnl.jpeg" alt="Venta 24" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+24+Error';" />
+                <span class="reference-label">VENTA 24</span>
+            </div>
+            <!-- 25-28 --><div class="reference-card" data-src="https://i.imgur.com/movMcgB.jpeg">
+                <img src="https://i.imgur.com/movMcgB.jpeg" alt="Venta 25" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+25+Error';" />
+                <span class="reference-label">VENTA 25</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/JiRtqKj.jpeg">
+                <img src="https://i.imgur.com/JiRtqKj.jpeg" alt="Venta 26" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+26+Error';" />
+                <span class="reference-label">VENTA 26</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/T75Bn1M.jpeg">
+                <img src="https://i.imgur.com/T75Bn1M.jpeg" alt="Venta 27" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+27+Error';" />
+                <span class="reference-label">VENTA 27</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/guqx5jL.jpeg">
+                <img src="https://i.imgur.com/guqx5jL.jpeg" alt="Venta 28" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+28+Error';" />
+                <span class="reference-label">VENTA 28</span>
+            </div>
+            <!-- 29-32 --><div class="reference-card" data-src="https://i.imgur.com/I055eRY.jpeg">
+                <img src="https://i.imgur.com/I055eRY.jpeg" alt="Venta 29" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+29+Error';" />
+                <span class="reference-label">VENTA 29</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/pKwwO5z.jpeg">
+                <img src="https://i.imgur.com/pKwwO5z.jpeg" alt="Venta 30" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+30+Error';" />
+                <span class="reference-label">VENTA 30</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/mJW7jux.jpeg">
+                <img src="https://i.imgur.com/mJW7jux.jpeg" alt="Venta 31" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+31+Error';" />
+                <span class="reference-label">VENTA 31</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/3LHHCLY.jpeg">
+                <img src="https://i.imgur.com/3LHHCLY.jpeg" alt="Venta 32" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+32+Error';" />
+                <span class="reference-label">VENTA 32</span>
+            </div>
+            <!-- 33-36 --><div class="reference-card" data-src="https://i.imgur.com/Xl2LjIP.jpeg">
+                <img src="https://i.imgur.com/Xl2LjIP.jpeg" alt="Venta 33" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+33+Error';" />
+                <span class="reference-label">VENTA 33</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/GNsh53P.jpeg">
+                <img src="https://i.imgur.com/GNsh53P.jpeg" alt="Venta 34" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+34+Error';" />
+                <span class="reference-label">VENTA 34</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/rQmcL09.jpeg">
+                <img src="https://i.imgur.com/rQmcL09.jpeg" alt="Venta 35" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+35+Error';" />
+                <span class="reference-label">VENTA 35</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/8JBlOll.jpeg">
+                <img src="https://i.imgur.com/8JBlOll.jpeg" alt="Venta 36" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+36+Error';" />
+                <span class="reference-label">VENTA 36</span>
+            </div>
+            <!-- 37-40 --><div class="reference-card" data-src="https://i.imgur.com/ZmkeoRf.jpeg">
+                <img src="https://i.imgur.com/ZmkeoRf.jpeg" alt="Venta 37" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+37+Error';" />
+                <span class="reference-label">VENTA 37</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/iamCvDv.jpeg">
+                <img src="https://i.imgur.com/iamCvDv.jpeg" alt="Venta 38" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+38+Error';" />
+                <span class="reference-label">VENTA 38</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/MD56fVj.jpeg">
+                <img src="https://i.imgur.com/MD56fVj.jpeg" alt="Venta 39" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+39+Error';" />
+                <span class="reference-label">VENTA 39</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/pmmTo1i.jpeg">
+                <img src="https://i.imgur.com/pmmTo1i.jpeg" alt="Venta 40" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+40+Error';" />
+                <span class="reference-label">VENTA 40</span>
+            </div>
+            <!-- 41-44 --><div class="reference-card" data-src="https://i.imgur.com/wbB6ERs.jpeg">
+                <img src="https://i.imgur.com/wbB6ERs.jpeg" alt="Venta 41" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+41+Error';" />
+                <span class="reference-label">VENTA 41</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/Zg7wfXV.jpeg">
+                <img src="https://i.imgur.com/Zg7wfXV.jpeg" alt="Venta 42" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+42+Error';" />
+                <span class="reference-label">VENTA 42</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/LU8akMf.jpeg">
+                <img src="https://i.imgur.com/LU8akMf.jpeg" alt="Venta 43" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+43+Error';" />
+                <span class="reference-label">VENTA 43</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/gLq70vY.jpeg">
+                <img src="https://i.imgur.com/gLq70vY.jpeg" alt="Venta 44" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+44+Error';" />
+                <span class="reference-label">VENTA 44</span>
+            </div>
+            <!-- 45-48 --><div class="reference-card" data-src="https://i.imgur.com/hY6aCB1.jpeg">
+                <img src="https://i.imgur.com/hY6aCB1.jpeg" alt="Venta 45" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+45+Error';" />
+                <span class="reference-label">VENTA 45</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/UYQ0dZs.jpeg">
+                <img src="https://i.imgur.com/UYQ0dZs.jpeg" alt="Venta 46" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+46+Error';" />
+                <span class="reference-label">VENTA 46</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/YHlAAqm.jpeg">
+                <img src="https://i.imgur.com/YHlAAqm.jpeg" alt="Venta 47" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+47+Error';" />
+                <span class="reference-label">VENTA 47</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/dALH1YV.jpeg">
+                <img src="https://i.imgur.com/dALH1YV.jpeg" alt="Venta 48" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+48+Error';" />
+                <span class="reference-label">VENTA 48</span>
+            </div>
+            <!-- 49-52 --><div class="reference-card" data-src="https://i.imgur.com/yIbyg8W.jpeg">
+                <img src="https://i.imgur.com/yIbyg8W.jpeg" alt="Venta 49" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+49+Error';" />
+                <span class="reference-label">VENTA 49</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/hkBGS35.jpeg">
+                <img src="https://i.imgur.com/hkBGS35.jpeg" alt="Venta 50" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+50+Error';" />
+                <span class="reference-label">VENTA 50</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/sFtp81A.jpeg">
+                <img src="https://i.imgur.com/sFtp81A.jpeg" alt="Venta 51" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+51+Error';" />
+                <span class="reference-label">VENTA 51</span>
+            </div>
+            <div class="reference-card" data-src="https://i.imgur.com/QMRMLbJ.jpeg">
+                <img src="https://i.imgur.com/QMRMLbJ.jpeg" alt="Venta 52" onerror="this.onerror=null;this.src='https://placehold.co/400x700/1a1a2e/6c757d?text=Venta+52+Error';" />
+                <span class="reference-label">VENTA 52</span>
+            </div>
+        </div>
+        
+    </main>
+
+    <!-- CUADRO CTA WHATSAPP FINAL -->
+    <section class="w-full max-w-lg mx-auto text-center px-4 py-8 mb-12">
+        <h3 class="text-2xl font-bold mb-4 text-cyan-300">
+            
+        </h3>
+        <p class="text-gray-400 mb-6">
+            Contáctanos ahora y únete a los miles de clientes satisfechos.
+        </p>
+        <a href="https://wa.link/wj957h" target="_blank" class="inline-flex items-center justify-center cta-whatsapp-link">
+            <!-- Ícono de WhatsApp -->
+            <img src="https://i.pinimg.com/736x/6c/78/49/6c784972cbf5806215d46fbda8b0c46a.jpg" alt="Logo WhatsApp" class="mr-3" style="width: 1.5rem; height: 1.5rem; object-fit: contain;">
+            WHATSAPP
+        </a>
+    </section>
+
+    <!-- MODAL DE PANTALLA COMPLETA -->
+    <div id="myModal" class="modal">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="img01">
+    </div>
+
+    <!-- Pie de página minimalista --><footer class="w-full text-center text-xs text-gray-600 py-4 mt-8 bg-[#0c0d13] border-t border-gray-900">
+        &copy; 2025 EDR. Todos los derechos reservados.
+    </footer>
+
+    <script>
+        // Funcionalidad de Modal de Pantalla Completa
+        const modal = document.getElementById("myModal");
+        const modalImg = document.getElementById("img01");
+        const galleryItems = document.querySelectorAll('.reference-card');
+
+        galleryItems.forEach(item => {
+            item.onclick = function() {
+                const imageUrl = this.getAttribute('data-src');
+                if (imageUrl) {
+                    modal.style.display = "block";
+                    modalImg.src = imageUrl;
+                    modalImg.classList.remove('loaded');
+                    // Simula la carga de imagen para el efecto de zoom
+                    setTimeout(() => {
+                         modalImg.classList.add('loaded');
+                    }, 50);
+                   
+                }
+            }
+        });
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Cierra el modal si se hace clic fuera de la imagen (en el área oscura)
+        modal.onclick = function(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
